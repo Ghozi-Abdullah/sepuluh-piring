@@ -1,7 +1,7 @@
 // Menu dan kota. Warna mengikuti bahan dapur: sambal, kunyit, daun, bawang.
 // bendera = titik tancap di gambar (persen dari kiri, persen dari atas).
 export const MENU = [
-  { id: 'pizza', nama: 'pizza', warna: 'daun', grup: ['luar'], bendera: [47, 49], alt: 'Pizza peperoni dipotong delapan, satu potong ditarik keluar dengan keju yang mulur' },
+  { id: 'pizza', nama: 'pizza', warna: 'daun', grup: ['luar'], bendera: [42, 42], alt: 'Pizza peperoni dipotong delapan, satu potong ditarik keluar dengan keju yang mulur' },
   { id: 'bakso', nama: 'bakso', warna: 'sambal', grup: ['kuah', 'mi'], bendera: [40, 40], alt: 'Semangkuk bakso dengan satu bakso urat besar, mi kuning, dan tahu' },
   { id: 'nasi-padang', nama: 'nasi Padang', warna: 'kunyit', grup: ['nasi'], bendera: [43, 42], alt: 'Nasi Padang di atas daun pisang dengan rendang, telur gulai, dan sambal hijau' },
   { id: 'sate', nama: 'sate', warna: 'bawang', grup: ['bakar'], bendera: [50, 41], alt: 'Tujuh tusuk sate dengan bumbu kacang dan lontong' },

@@ -17,7 +17,8 @@ export function tersimpan({ sesi }) {
     return h('li.simpanan__butir', {}, hidangan(m, { kecil: true, hias: true }), h('div', {}, nama, alamat, h('p.simpanan__asal', {}, 'Dari daftar ', h('a.tautan', { href: `#/${m.id}/${k.id}` }, `${m.nama} ${diKota(k)}`)), h('label.simpanan__catatan', { for: id }, 'Catatan'), h('input.masukan', { id, value: s.catatan, maxlength: 200, placeholder: 'Misalnya: ajak Rani, pesan yang pedas', onchange: (e) => { simpanan.catat(s.id, e.target.value); kabar('Catatan disimpan'); } }),
       h('div.rinci__tombol', {}, buka, h('button.tombol-kecil', { type: 'button', 'aria-label': `Hapus ${nama.textContent}`, onclick: () => { const lama = simpanan.hapus(s.id); gambar(); kabar('Dihapus dari simpanan', ['Urungkan', () => { simpanan.kembalikan(lama); gambar(); }]); } }, ikon('hapus'), 'Hapus'))));
   }
-  function gambar() { const d = simpanan.daftar; daftar.replaceChildren(...d.map(butir)); isi.replaceChildren(d.length ? daftar : kosong()); }
+  const sumber = h('p.sumber', {}, 'Nama dan alamat dari ', h('span.gmaps', { translate: 'no' }, 'Google Maps'));
+  function gambar() { const d = simpanan.daftar; daftar.replaceChildren(...d.map(butir)); if (!d.length) return isi.replaceChildren(kosong()); isi.replaceChildren(daftar); if (nyala() && d.some((s) => !s.id.startsWith('contoh-'))) isi.append(sumber); }
   gambar(); const judul = h('h1.judul-halaman', { tabindex: '-1' }, 'Tempat yang ingin dicoba');
   return { isi: [h('div.wadah.halaman', {}, judul, isi)], judul: 'Tersimpan | Sepuluh Piring', fokus: judul, lepas() { hidup = false; } };
 }
